@@ -1,0 +1,25 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: frontend-resource-chaos
+  namespace: default
+spec:
+  appinfo:
+    appns: default
+    applabel: 'app=frontend'
+    appkind: deployment
+  chaosServiceAccount: litmus-admin
+  engineState: 'active'
+  experiments:
+    - name: pod-cpu-hog-exec
+      spec:
+        components:
+          env:
+            # Percentage of CPU resources to consume
+            - name: CPU_CORES
+              value: '8'
+
+            # Total chaos duration in seconds
+            - name: TOTAL_CHAOS_DURATION
+              value: '600'
+

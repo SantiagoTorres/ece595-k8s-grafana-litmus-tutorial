@@ -1,0 +1,31 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: product-catalog-network-chaos
+  namespace: default
+spec:
+  appinfo:
+    appns: default
+    applabel: 'app=productcatalogservice'
+    appkind: deployment
+  chaosServiceAccount: litmus-admin
+  monitoring: false
+  jobCleanUpPolicy: delete
+  engineState: 'active'
+  chaosType: 'infra'
+  experiments:
+    - name: pod-network-latency
+      spec:
+        components:
+          env:
+            # Network latency in milliseconds
+            - name: NETWORK_LATENCY
+              value: '2000'
+
+            # Total chaos duration in seconds
+            - name: TOTAL_CHAOS_DURATION
+              value: '60'
+
+            # Time interval between consecutive chaos iterations
+            - name: CHAOS_INTERVAL
+              value: '10'
